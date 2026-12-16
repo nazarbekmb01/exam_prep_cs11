@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exam Prep · CS Grade 11</title>
+<meta name="claude:search" content="A revision website for a Grade 11 Cambridge A Level Computer Science semester exam. Students read short notes per topic, open class slides, use interactive tools (floating point, hashing, Boolean lab, CPU scheduler, RPN, Dijkstra) and practise with exam-style questions and model answers. Clean study-guide layout with a left topic rail on graph-paper background.">
+<meta name="description" content="Semester 1 exam preparation for Grade 11 Computer Science (Cambridge A Level): notes, class presentations, interactive tools, a practice bank with answers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,700&family=JetBrains+Mono:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar">
+  <button class="small" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰ Menu</button>
+  <span class="title">Exam Prep · CS 11</span>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+  <aside class="rail" id="rail">
+    <a class="brand" href="#home">
+      <span class="brand-mark">A★</span>
+      <span class="brand-text">Exam Prep<small>CS · Grade 11 · Semester 1</small></span>
+    </a>
+    <nav class="nav" aria-label="Topics">
+      <a href="#home" data-r="home">Start here</a>
+      <div class="nav-label">Term 1 · midterm topics</div>
+      <a href="#types" data-r="types">Data types <span class="tag">DR.01–04</span></a>
+      <a href="#files" data-r="files">Files &amp; hashing <span class="tag">DR.05–08</span></a>
+      <a href="#float" data-r="float">Floating point <span class="tag">DR.09–13</span></a>
+      <a href="#network" data-r="network">Protocols <span class="tag">CIT.14–19</span></a>
+      <a href="#cpu" data-r="cpu">Processors &amp; VM <span class="tag">HVM.20–24</span></a>
+      <a href="#logic" data-r="logic">Logic &amp; Boolean <span class="tag">HVM.25–27</span></a>
+      <div class="nav-label">Term 2</div>
+      <a href="#os" data-r="os">Operating systems <span class="tag">SS.29–32</span></a>
+      <a href="#translators" data-r="translators">Translators <span class="tag">SS.33–36</span></a>
+      <a href="#security" data-r="security">Security <span class="tag">S.37–40</span></a>
+      <a href="#graphs" data-r="graphs">Dijkstra &amp; A* <span class="tag">AI.41–42</span></a>
+      <a href="#ml" data-r="ml">Machine learning <span class="tag">AI.43–46</span></a>
+      <div class="nav-label">Practise</div>
+      <a href="#practice" data-r="practice">Practice bank</a>
+      <div class="nav-label">Revise</div>
+      <a href="#slides" data-r="slides">All presentations</a>
+      <a href="#sheet" data-r="sheet">Cheat sheet</a>
+      <a href="#glossary" data-r="glossary">Glossary EN → RU</a>
+    </nav>
+    <div class="rail-foot">
+      <button class="small ghost theme-btn" id="themeBtn">Theme: auto</button>
+      <span>Teacher: Maksat Nazarbek<br>Quantum STEM School</span>
+    </div>
+  </aside>
+
+  <main id="main">
+
+<!-- =============================== HOME =============================== -->
+<section class="page" id="p-home" data-route="home">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Fall semester · 2026–2027 · Cambridge A Level 9618</div>
+      <h1>Get ready for the <span>semester exam</span>.</h1>
+      <p class="lede">Everything from Units 13–18 in one place: short notes, the presentations from our lessons, diagrams, tools you can play with, a short summary in Russian, and exam-style practice with model answers.</p>
+      <div class="panel tool" id="homeFloat" style="margin-top:14px"></div>
+    </div>
+    <div class="exam-card">
+      <h3>What is in the exam</h3>
+      <table class="t">
+        <thead><tr><th class="l">Section</th><th>Marks</th><th>≈ Time</th></tr></thead>
+        <tbody>
+          <tr><td class="l">A. Term 1 review<br><span class="small muted">data types, files, floating point, logic, networks, VM</span></td><td>18</td><td>24 min</td></tr>
+          <tr><td class="l">B. Term 2<br><span class="small muted">OS, translators, security, AI</span></td><td>42</td><td>56 min</td></tr>
+          <tr><th class="l">Total · 7 questions</th><th>60</th><th>80 min</th></tr>
+        </tbody>
+      </table>
+      <p class="small muted">About 1⅓ minutes per mark. You write your answers on a separate answer sheet — write inside the boxes, in pen.</p>
+    </div>
+  </div>
+
+  <h2>Term 1 topics <span class="pill">30% of the exam</span></h2>
+  <p class="muted">Tick the “I can…” list inside each topic. Your progress is saved in this browser.</p>
+  <div class="grid2 cards" id="topicCards1"></div>
+  <h2>Term 2 topics <span class="pill led">70% of the exam</span></h2>
+  <div class="grid2 cards" id="topicCards2"></div>
+
+  <h2>Revision plan</h2>
+  <div class="plan">
+    <div class="day">
+      <h4>Day 1 · Term 1</h4>
+      <ul>
+        <li>Read <a href="#float">Floating point</a> and do 10 drill questions.</li>
+        <li>Revise <a href="#types">data types</a>, <a href="#files">hashing</a> and <a href="#logic">Boolean laws</a>.</li>
+        <li>Learn the protocol table in <a href="#network">Protocols</a>.</li>
+      </ul>
+    </div>
+    <div class="day">
+      <h4>Day 2 · OS, translators, security</h4>
+      <ul>
+        <li>Run 3 scheduling examples and 5 RPN conversions.</li>
+        <li>Say aloud which key is used at each step of a digital signature.</li>
+        <li>Practice bank: OS &amp; translators, Security.</li>
+      </ul>
+    </div>
+    <div class="day">
+      <h4>Day 3 · AI and practice</h4>
+      <ul>
+        <li>Step through Dijkstra twice; compare it with A*.</li>
+        <li>Learn the four ML methods and back propagation.</li>
+        <li>Answer every question in the <a href="#practice">practice bank</a> on paper, then compare with the model answers.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>How to answer exam questions</h2>
+  <p class="muted">The command word tells you what kind of answer gets the marks. Roughly: <b>one mark = one clear point</b>.</p>
+  <div class="scroll"><table class="t">
+    <thead><tr><th class="l">Command word</th><th class="l">What to write</th><th class="l">Example</th></tr></thead>
+    <tbody>
+      <tr><td class="l"><b>State / Identify / Name</b></td><td class="l">a short answer, no explanation needed</td><td class="l">State the layer that uses IP. → Internet layer</td></tr>
+      <tr><td class="l"><b>Define</b></td><td class="l">the exact meaning of the term</td><td class="l">Composite data type: a type defined with reference to at least one other data type</td></tr>
+      <tr><td class="l"><b>Describe</b></td><td class="l">the main features or steps, in order</td><td class="l">Describe Dijkstra's algorithm: start = 0, others = ∞; pick the smallest …</td></tr>
+      <tr><td class="l"><b>Explain</b></td><td class="l">how or <b>why</b> — use “because”, “so that”, “therefore”</td><td class="l">…because the mantissa has a fixed number of bits, so the value is truncated</td></tr>
+      <tr><td class="l"><b>Compare</b></td><td class="l">similarities <b>and</b> differences — write both sides in each point</td><td class="l">Paging uses fixed-size blocks, <b>whereas</b> segmentation uses variable-size blocks</td></tr>
+      <tr><td class="l"><b>Justify</b></td><td class="l">a choice + the reason linked to the scenario</td><td class="l">Direct access, because one record must be found immediately</td></tr>
+      <tr><td class="l"><b>Calculate / Show your working</b></td><td class="l">every step, then the answer — working gets marks even if the answer is wrong</td><td class="l">Floating point, hashing, RPN, Dijkstra</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>How to use this site</h2>
+  <div class="grid2">
+    <div class="panel"><h4>Learn</h4><p class="small">Each topic page has a <b>summary in Russian</b>, short notes, diagrams, worked examples, an <b>exam tip</b>, <b>common mistakes</b> and the <b>presentations</b> from our lessons (PDF). Tools marked <span class="tool-kind">Try it</span> show the idea working.</p></div>
+    <div class="panel"><h4>Practise</h4><p class="small">The <a href="#practice">practice bank</a> has Cambridge-style questions. Write your answer first, then open “Show answer”. Drills on the topic pages give a new question every time.</p></div>
+  </div>
+</section>
+
+<!-- =============================== TYPES =============================== -->
+<section class="page" id="p-types" data-route="types" hidden>
+  <div class="page-head">
+    <div class="eyebrow">Unit 13 · Data representation <span class="obj">11.DR.01 – 11.DR.04</span></div>
+    <h1>User-defined data types</h1>
+    <p class="lede">Built-in types (INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE) are not always enough. A programmer can design new types that fit the problem.</p>
+  </div>
+  <div class="panel slides" data-topic="types"></div>
+  <details class="ru"><summary>Кратко по-русски</summary><p>Пользовательские типы данных создаёт программист, когда встроенных (INTEGER, STRING, BOOLEAN…) не хватает для задачи. <b>Некомпозитные</b> определяются без ссылки на другой тип: <b>перечисляемый</b> (список значений по порядку, без кавычек) и <b>указатель</b> (хранит адрес в памяти; <code>^</code> — получить значение по адресу). <b>Композитные</b> ссылаются хотя бы на один другой тип: <b>запись</b> (поля разных типов), <b>множество</b> (уникальные значения без порядка), массив, класс. На экзамене выбирайте тип по ситуации и всегда объясняйте, почему.</p></details>
+
+  <h2>Why do we need them?</h2>
+  <ul>
+    <li>Built-in types cannot describe every problem — for example “a student” has a name, an age and a class at the same time.</li>
+    <li>A user-defined type groups related data under <b>one identifier</b>, so the code is easier to read and maintain.</li>
+    <li>It can <b>restrict</b> the values a variable can take (only the days of the week, only 14..18), so fewer errors are possible.</li>
+  </ul>
+
+  <h2>Non-composite types</h2>
+  <p>A <b>non-composite</b> type is defined <b>without referring to another data type</b>.</p>
+  <div class="grid2">
+    <div class="example"><b>Enumerated type</b> — a list of all possible values, in order.
+<pre class="code">TYPE Season = (Spring, Summer, Autumn, Winter)
+DECLARE ThisSeason : Season
+ThisSeason ← Autumn
+IF ThisSeason > Summer THEN …   // values are ordered</pre>
+      <p class="small">The values are <b>not strings</b> — no quotes.</p></div>
+    <div class="example"><b>Pointer type</b> — stores the <b>memory address</b> of data of a given type.
+<pre class="code">TYPE TIntPointer = ^INTEGER
+DECLARE MyPointer : TIntPointer
+DECLARE Number : INTEGER
+MyPointer ← @Number   // address of Number
+MyPointer^ ← 25       // dereference: store 25 there</pre>
+      <p class="small"><code>@</code> = “address of”, <code>^</code> after the name = “the value at that address”.</p></div>
+  </div>
+  <div class="tip"><b>Pointer in memory.</b> If <code>Number</code> is stored at address 3427 and holds 25, then <code>MyPointer</code> holds <b>3427</b> and <code>MyPointer^</code> gives <b>25</b>. Pointers are used to build <b>linked lists</b>, <b>trees</b> and to use <b>dynamic memory</b>.</div>
+  <div class="diagram" data-d="pointer"></div>
+
+  <h2>Composite types</h2>
+  <p>A <b>composite</b> type is defined using <b>at least one other data type</b>.</p>
+  <div class="grid2">
+    <div class="example"><b>Record</b> — fields of different types under one name.
+<pre class="code">TYPE TStudent
+   DECLARE Name : STRING
+   DECLARE Age : 14..18
+   DECLARE Grade : CHAR
+ENDTYPE
+DECLARE Student1 : TStudent
+Student1.Name ← "Dana"</pre></div>
+    <div class="example"><b>Set</b> — an <b>unordered</b> collection of <b>unique</b> values of one type.
+<pre class="code">TYPE LetterSet = SET OF CHAR
+DEFINE Vowels ('A','E','I','O','U') : LetterSet</pre>
+      <p class="small">Set operations: <b>union</b>, <b>intersection</b>, <b>difference</b>, <b>membership</b> (<code>IN</code>), add / remove an item.</p></div>
+  </div>
+  <p class="small muted">Arrays and classes (in OOP) are also composite types.</p>
+  <div class="example"><b>The same ideas in Python</b>
+<pre class="code">from enum import Enum
+class Day(Enum):            # enumerated type
+    MON = 1; TUE = 2; WED = 3
+
+marks = [5, 3, 5, 4, 3]
+unique = set(marks)          # {3, 4, 5} — duplicates removed
+a = {"math", "cs", "art"}
+b = {"cs", "music"}
+print(a &amp; b)                # intersection → {'cs'}
+print("art" in a)            # membership → True</pre>
+    <p class="small">Pseudocode from our slides: <code>TYPE Day = (Mon, Tue, Wed, Thu, Fri, Sat, Sun)</code>, <code>DECLARE Visited : SET OF STRING</code>, <code>DECLARE Temps : ARRAY[1..24] OF REAL</code>.</p></div>
+
+  <h2>Choosing a type</h2>
+  <div class="scroll"><table class="t">
+    <thead><tr><th class="l">Situation</th><th class="l">Best type</th><th class="l">Why</th></tr></thead>
+    <tbody>
+      <tr><td class="l">Traffic light colours: Red, Amber, Green</td><td class="l">Enumerated</td><td class="l">small fixed list of named values</td></tr>
+      <tr><td class="l">All details of one library book</td><td class="l">Record</td><td class="l">related fields of different types</td></tr>
+      <tr><td class="l">The toppings chosen for a pizza</td><td class="l">Set</td><td class="l">unique values, order does not matter</td></tr>
+      <tr><td class="l">Linking the nodes of a linked list</td><td class="l">Pointer</td><td class="l">holds the address of the next node</td></tr>
+    </tbody>
+  </table></div>
+  <div class="exam-tip">“Non-composite” and “composite” are 1-mark definitions. Learn them word for word: <i>non-composite — defined without reference to another data type; composite — defined with reference to at least one other data type.</i></div>
+  <div class="panel tool" id="drill-types"></div>
+
+  <div class="extras">
+    <div class="panel mistakes"><h4>Common mistakes</h4><ul class="small"><li>Writing enumerated values in quotes: <code>("Red", "Green")</code> makes them strings. Write <code>(Red, Green)</code>.</li><li>Mixing up the pointer and the data: <code>MyPointer</code> is the <b>address</b>, <code>MyPointer^</code> is the <b>value</b> at that address.</li><li>Saying a set is ordered or can hold duplicates — it is unordered and every value is unique.</li></ul></div>
+  </div>
+
+  <h2>I can…</h2>
+  <ul class="cando" data-topic="types">
+    <li><input type="checkbox" id="ct1"><label for="ct1">explain why user-defined data types are needed</label></li>
+    <li><input type="checkbox" id="ct2"><label for="ct2">define and declare an enumerated type and a pointer type</label></li>
+    <li><input type="checkbox" id="ct3"><label for="ct3">define a record and a set, and use their values</label></li>
+    <li><input type="checkbox" id="ct4"><label for="ct4">choose the best type for a given problem and justify it</label></li>
+  </ul>
+</section>
+
+<!-- =============================== FILES =============================== -->
+<section class="page" id="p-files" data-route="files" hidden>
+  <div class="page-head">
+    <div class="eyebrow">Unit 13 · Data representation <span class="obj">11.DR.05 – 11.DR.08</span></div>
+    <h1>File organisation, access and hashing</h1>
+    <p class="lede">How records are arranged in a file, how we reach them, and how a hashing algorithm turns a key into an address.</p>
+  </div>
+  <div class="panel slides" data-topic="files"></div>
+  <details class="ru"><summary>Кратко по-русски</summary><p><b>Serial</b> — записи хранятся в порядке поступления; <b>sequential</b> — отсортированы по ключевому полю; <b>random</b> — адрес вычисляется из ключа хеш-функцией. <b>Последовательный доступ</b> — читаем с начала подряд, выгодно, когда обрабатываются почти все записи. <b>Прямой доступ</b> — сразу к нужной записи, выгодно, когда нужна одна запись и быстро. <b>Коллизия</b> — два ключа дают один адрес; решение: следующий свободный адрес (с переходом к 0) или область переполнения.</p></details>
+
+  <h2>Text files and binary files</h2>
+  <div class="grid2">
+    <div class="panel"><h4>Text file</h4><p class="small">Stores data as characters in a human-readable form, using a character code (ASCII or Unicode).</p></div>
+    <div class="panel"><h4>Binary file</h4><p class="small">Stores data as bytes that the computer reads directly. It is organised in <b>records</b>, and each record has <b>fields</b>. The number of fields and the size of each field must be known (e.g. an image file: a record per pixel with red, green, blue fields).</p></div>
+  </div>
+
+  <h2>Three ways to organise a file</h2>
+  <div class="scroll"><table class="t">
+    <thead><tr><th class="l">Organisation</th><th class="l">How records are stored</th><th class="l">Good for</th></tr></thead>
+    <tbody>
+      <tr><td class="l"><b>Serial</b></td><td class="l">one after another, in the order they arrive (chronological); new records go at the end</td><td class="l">log files, transaction files, temporary files</td></tr>
+      <tr><td class="l"><b>Sequential</b></td><td class="l">in order of a <b>key field</b> (e.g. StudentID)</td><td class="l">master files that are processed in a batch, e.g. printing every student's report card</td></tr>
+      <tr><td class="l"><b>Random</b></td><td class="l">at an address <b>calculated from the key</b> by a hashing algorithm</td><td class="l">fast look-up of one record, e.g. stock at a shop till, bank account</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="diagram" data-d="files"></div>
+  <h2>Two ways to access a file</h2>
+  <div class="grid2">
+    <div class="panel"><h4>Sequential access</h4><p class="small">Records are read one by one from the start until the one you need is found. Used with <b>serial</b> and <b>sequential</b> files. Efficient when <b>most or all records</b> are processed (high hit rate).</p></div>
+    <div class="panel"><h4>Direct access</h4><p class="small">Go straight to the record, without reading the ones before it. Used with <b>random</b> files (hash the key) and with <b>sequential files that have an index</b>. Efficient when only <b>a few records</b> are needed, quickly.</p></div>
+  </div>
+  <h3>Two ways to get direct access</h3>
+  <div class="grid2">
+    <div class="panel"><h4>1 · Sequential file + index</h4><p class="small">A separate <b>index</b> holds the key values in order with a <b>pointer</b> to where each record is. Search the small index, then jump straight to the record.</p></div>
+    <div class="panel"><h4>2 · Hashing</h4><p class="small">A <b>hashing algorithm</b> calculates the address from the key, so the record is stored and found at that address (see below).</p></div>
+  </div>
+  <div class="exam-tip">Scenario questions: “every record is processed once” → <b>sequential file + sequential access</b>. “One customer's record must be found immediately” → <b>random file + direct access</b>.</div>
+
+  <h2>Hashing</h2>
+  <p>A <b>hashing algorithm</b> does a calculation on the <b>key field</b> to get the <b>address</b> where the record is stored. A common one is:</p>
+  <p class="formula">Address ← Key MOD (number of addresses)</p>
+  <div class="example"><b>Example · 11 addresses (0–10)</b>
+    <ol class="steps"><li>Key 2045 → 2045 MOD 11 = <b>10</b></li><li>Key 1378 → 1378 MOD 11 = <b>3</b></li><li>Key 2056 → 2056 MOD 11 = <b>10</b> — the same address as 2045: a <b>collision</b>!</li></ol></div>
+
+  <ul>
+    <li>A good hashing algorithm spreads the records <b>evenly</b> and gives few collisions. Tip from our slides: divide by a <b>prime number</b> close to the size of the file.</li>
+    <li>If the key is not a number (e.g. a name), the <b>ASCII codes</b> of its characters can be added up and used in the calculation.</li>
+  </ul>
+  <h3>Dealing with collisions</h3>
+  <div class="grid2">
+    <div class="panel"><h4>Open hashing (next free address)</h4><p class="small"><b>Writing:</b> if the address is full, search forward for the next free address (wrap round to 0 at the end) and store the record there.<br><b>Reading:</b> hash the key, go to that address; if the key is not there, search forward until the key is found (or an empty address is met → record not in file).</p></div>
+    <div class="panel"><h4>Overflow area</h4><p class="small"><b>Writing:</b> store the record in a separate overflow area (often linked from the home address).<br><b>Reading:</b> if the key is not at its home address, search the overflow area linearly.</p></div>
+  </div>
+  <p class="small">A third method: a <b>linked list</b> from each address — every record that hashes to the same address is added to the list for that address.</p>
+  <h3>Deleting a record</h3>
+  <div class="scroll"><table class="t">
+    <tbody>
+      <tr><td class="l"><b>Serial</b></td><td class="l">the record is usually <b>marked as deleted</b>, so the order is kept</td></tr>
+      <tr><td class="l"><b>Sequential</b></td><td class="l">records are copied to a <b>new file</b> up to the one to delete/change; it is skipped or changed; the rest are copied</td></tr>
+      <tr><td class="l"><b>Random (direct access)</b></td><td class="l">the address is <b>marked as free</b>, so it can be reused</td></tr>
+    </tbody>
+  </table></div>
+  <div class="panel tool" id="tool-hash"></div>
+  <div class="panel tool" id="drill-hash"></div>
+
+  <div class="extras">
+    <div class="panel mistakes"><h4>Common mistakes</h4><ul class="small"><li>Mixing up <b>serial</b> (arrival order) and <b>sequential</b> (key order).</li><li>Saying a random file is read from the start — it uses <b>direct</b> access through the hash.</li><li>Forgetting to wrap round to address 0 when looking for the next free address.</li></ul></div>
+  </div>
+
+  <h2>I can…</h2>
+  <ul class="cando" data-topic="files">
+    <li><input type="checkbox" id="cf1"><label for="cf1">describe serial, sequential and random file organisation</label></li>
+    <li><input type="checkbox" id="cf2"><label for="cf2">describe sequential and direct access</label></li>
+    <li><input type="checkbox" id="cf3"><label for="cf3">choose an organisation and access method for a scenario</label></li>
+    <li><input type="checkbox" id="cf4"><label for="cf4">calculate addresses with a hashing algorithm and resolve collisions</label></li>
+  </ul>
+</section>
+
+<!-- =============================== FLOAT =============================== -->
+<section class="page" id="p-float" data-route="float" hidden>
+  <div class="page-head">
+    <div class="eyebrow">Unit 13 · Data representation <span class="obj">11.DR.09 – 11.DR.13</span></div>
+    <h1>Floating-point numbers</h1>
+    <p class="lede">A real number is stored as <b>mantissa × 2<sup>exponent</sup></b>. Both parts are in two's complement.</p>
+  </div>
+  <div class="panel slides" data-topic="float"></div>
+  <details class="ru"><summary>Кратко по-русски</summary><p>Число хранится как <b>мантисса × 2<sup>порядок</sup></b>, обе части — в дополнительном коде. Первый бит мантиссы — знак, он весит −1, точка стоит сразу после него. <b>Нормализованное</b> число начинается с 01 (положительное) или 10 (отрицательное) — так получается максимальная точность. При сдвиге мантиссы влево порядок уменьшается на 1 за каждый сдвиг. Больше битов мантиссы — выше точность, больше битов порядка — шире диапазон. Многие дроби (0.2, 0.7) в двоичной системе бесконечные и хранятся приближённо — отсюда ошибки округления.</p></details>
+
+  <h2>The format</h2>
+  <ul>
+    <li>The <b>mantissa</b> holds the significant digits. Its first bit is the sign (worth <b>−1</b>), and the binary point comes right after it: <span class="mono">0.1101000</span>.</li>
+    <li>The <b>exponent</b> is a two's complement integer. It says how many places to move the binary point: positive → right, negative → left.</li>
+  </ul>
+  <div class="scroll"><table class="t mono">
+    <thead><tr><th>Mantissa place values</th><th>−1</th><th>½</th><th>¼</th><th>⅛</th><th>1/16</th><th>1/32</th><th>1/64</th><th>1/128</th></tr></thead>
+    <tbody><tr><td>Exponent (4 bits)</td><td colspan="2">−8</td><td colspan="2">4</td><td colspan="2">2</td><td colspan="2">1</td></tr></tbody>
+  </table></div>
+
+  <div class="diagram" data-d="float"></div>
+  <h2>Binary → denary</h2>
+  <div class="example"><b>Example · 8-bit mantissa 0 1 1 0 1 0 0 0, 4-bit exponent 0 0 1 1</b>
+    <ol class="steps"><li>Exponent 0011 = <b>+3</b></li><li>Mantissa 0.1101000 = ½ + ¼ + 1/16 = <b>0.8125</b></li><li>0.8125 × 2³ = <b>6.5</b> &nbsp;(or move the point 3 right: 0110.1 = 6.5)</li></ol></div>
+  <div class="example"><b>Negative · mantissa 1 0 0 1 1 0 0 0, exponent 0 0 1 1</b>
+    <ol class="steps"><li>Exponent 0011 = <b>+3</b></li><li>Mantissa = −1 + ⅛ + 1/16 = <b>−0.8125</b></li><li>−0.8125 × 2³ = <b>−6.5</b></li></ol></div>
+
+  <h2>Denary → binary (normalised)</h2>
+  <div class="example"><b>Example · 9.75 with an 8-bit mantissa and a 4-bit exponent</b>
+    <ol class="steps"><li>Whole part 9 = 1001, add a leading 0 for the sign: <span class="mono">01001</span></li><li>Fraction .75 = .11 → <span class="mono">01001.11</span></li><li>Move the point to after the sign bit: <span class="mono">0.100111</span> — it moved <b>4</b> places left → exponent = 4 = <span class="mono">0100</span></li><li>Fill the mantissa to 8 bits: <span class="mono">0100 1110</span>, exponent <span class="mono">0100</span></li></ol></div>
+  <div class="example"><b>Negative · −7.75</b>
+    <ol class="steps"><li>7.75 = <span class="mono">0111.11</span></li><li>Two's complement: invert and add 1 at the last place → <span class="mono">1000.01</span></li><li>Normalise to <span class="mono">1.00001</span>: the point moved 3 left → exponent 3 = <span class="mono">0011</span>, mantissa <span class="mono">1000 0100</span></li></ol></div>
+
+  <h2>Normalisation</h2>
+  <p>A normalised number gives the <b>maximum precision</b> for the number of mantissa bits, and every number has <b>only one</b> representation.</p>
+  <div class="grid2">
+    <div class="panel"><h4>Positive</h4><p class="small">Mantissa must start <b class="mono">01</b>. Shift the mantissa bits <b>left</b> until it does; <b>subtract 1</b> from the exponent for every place.</p></div>
+    <div class="panel"><h4>Negative</h4><p class="small">Mantissa must start <b class="mono">10</b>. Shift <b>left</b> until it does (new bits on the right are 0); <b>subtract 1</b> from the exponent for every place.</p></div>
+  </div>
+  <div class="example"><b>Example · mantissa 0 0 0 1 1 1 0 0, exponent 0 1 0 0</b>
+    <ol class="steps"><li>Shift left 2 places → <span class="mono">0111 0000</span></li><li>Exponent 4 − 2 = 2 → <span class="mono">0010</span></li><li>Check: 0.0011100 × 2⁴ = 3.5 and 0.1110000 × 2² = 3.5 ✓</li></ol></div>
+
+  <h2>Range, precision and errors</h2>
+  <ul>
+    <li>More bits for the <b>mantissa</b> → more <b>precision</b>. More bits for the <b>exponent</b> → bigger <b>range</b>. With a fixed total you must trade one for the other.</li>
+    <li><b>Overflow</b>: the number is too big for the exponent. <b>Underflow</b>: the number is too close to zero to be represented.</li>
+    <li>Many denary fractions, like <b>0.2</b> or <b>0.7</b>, are <b>recurring</b> in binary (0.2 = 0.0011001100…). The mantissa has a fixed number of bits, so the value is cut off → it is only an <b>approximation</b>.</li>
+    <li>The difference is a <b>rounding error</b>. Errors can <b>add up</b> in repeated calculations (loops), and tests like <code>x = 0.3</code> can fail. In Python <code>0.7 + 0.1 == 0.8</code> is <code>False</code>!</li>
+  </ul>
+  <div class="exam-tip">Because of rounding errors, do not test real numbers with <code>=</code>; compare with a small tolerance: <code>ABS(x − y) &lt; 0.0001</code>.</div>
+  <div class="panel tool" id="tool-float"></div>
+  <div class="panel tool" id="drill-f2d"></div>
+  <div class="panel tool" id="drill-d2f"></div>
+  <div class="panel tool" id="drill-norm"></div>
+
+  <div class="extras">
+    <div class="panel mistakes"><h4>Common mistakes</h4><ul class="small"><li>Treating the first mantissa bit as +1 — it is worth <b>−1</b>.</li><li>Changing the exponent the wrong way: shifting the mantissa <b>left</b> makes the exponent <b>smaller</b>.</li><li>Normalising a negative number to start <b>11</b> — it must start <b>10</b>.</li><li>Forgetting that the exponent is also two's complement (1110 = −2).</li></ul></div>
+  </div>
+
+  <h2>I can…</h2>
+  <ul class="cando" data-topic="float">
+    <li><input type="checkbox" id="cfl1"><label for="cfl1">describe the mantissa and the exponent and the range/precision trade-off</label></li>
+    <li><input type="checkbox" id="cfl2"><label for="cfl2">convert a floating-point binary number into denary</label></li>
+    <li><input type="checkbox" id="cfl3"><label for="cfl3">convert a denary number into normalised floating point</label></li>
+    <li><input type="checkbox" id="cfl4"><label for="cfl4">normalise a floating-point number and explain why we do it</label></li>
+    <li><input type="checkbox" id="cfl5"><label for="cfl5">explain approximation, rounding errors, overflow and underflow</label></li>
+  </ul>
+</section>
+
+<!-- =============================== NETWORK =============================== -->
+<section class="page" id="p-network" data-route="network" hidden>
+  <div class="page-head">
+    <div class="eyebrow">Unit 14 · Communication and internet technologies <span class="obj">11.CIT.14 – 11.CIT.19</span></div>
+    <h1>Protocols and switching</h1>
+    <p class="lede">Computers made by different companies, running different software, can talk to each other because they follow the same <b>protocols</b>.</p>
+  </div>
+  <div class="panel slides" data-topic="network"></div>
+  <details class="ru"><summary>Кратко по-русски</summary><p><b>Протокол</b> — набор правил передачи данных; без общих правил разные устройства не поймут друг друга. Стек TCP/IP (сверху вниз): <b>прикладной</b> (HTTP, FTP, SMTP, POP3, IMAP, BitTorrent), <b>транспортный</b> (TCP: сегменты, порты, подтверждение доставки), <b>межсетевой</b> (IP: пакеты, IP-адреса, маршрутизация), <b>канальный</b> (кадры, MAC-адреса). Каждый уровень добавляет свой заголовок. При <b>коммутации каналов</b> путь выделяется заранее на весь сеанс; при <b>коммутации пакетов</b> каждый пакет идёт своим маршрутом и собирается у получателя по номерам.</p></details>
+
+  <h2>Why protocols?</h2>
+  <p>A <b>protocol</b> is a set of rules for transmitting data: the format of the data, its timing, how errors are detected and corrected. Sender and receiver must use the <b>same</b> protocol, otherwise the receiver cannot interpret the data. Protocols make communication possible between <b>different hardware and software</b>.</p>
+
+  <h2>The TCP/IP protocol stack</h2>
+  <p>Protocols are arranged as a <b>stack of layers</b>. Each layer has its own job and uses the services of the layer below. On the way down, each layer adds its own <b>header</b> (encapsulation); on the way up, each layer removes it.</p>
+  <div class="scroll"><table class="t">
+    <thead><tr><th class="l">Layer</th><th class="l">What it does</th><th class="l">Examples</th></tr></thead>
+    <tbody>
+      <tr><td class="l"><b>Application</b></td><td class="l">gives services to applications; decides what is sent</td><td class="l">HTTP, FTP, SMTP, POP3, IMAP, BitTorrent</td></tr>
+      <tr><td class="l"><b>Transport</b></td><td class="l">splits data into segments, adds port numbers; TCP checks delivery (acknowledgements, resends lost data)</td><td class="l">TCP, UDP</td></tr>
+      <tr><td class="l"><b>Internet</b> (network)</td><td class="l">puts segments into packets with source and destination <b>IP addresses</b>; routing across networks</td><td class="l">IP</td></tr>
+      <tr><td class="l"><b>Link</b></td><td class="l">sends frames over the physical medium to the next device using <b>MAC addresses</b></td><td class="l">Ethernet, Wi-Fi</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">In our slides the bottom layer is split in two — <b>data link</b> (frames, MAC addresses) and <b>physical</b> (sending raw bits as electrical/light/radio signals) — giving a 5-layer model. TCP/IP itself works in the top three layers; the lower two are usually provided by <b>Ethernet</b>.</p>
+  <div class="exam-tip">Order from the top: <b>A</b>pplication, <b>T</b>ransport, <b>I</b>nternet, <b>L</b>ink — “<b>A</b>ll <b>T</b>eachers <b>I</b>nspire <b>L</b>earners”.</div>
+
+  <div class="diagram" data-d="tcpip"></div>
+  <h2>TCP and IP in more detail</h2>
+  <div class="grid2">
+    <div class="panel"><h4>TCP · transport layer</h4><ul class="small"><li>splits the data into packets/segments, each with a <b>header</b></li><li><b>port number</b> — which application gets the data (e.g. 80 = HTTP, 443 = HTTPS)</li><li><b>sequence number</b> — so the data can be put back in order</li><li><b>connection-oriented</b>: sets up a connection first and waits for <b>acknowledgements</b>; lost packets are sent again</li></ul></div>
+    <div class="panel"><h4>IP · internet layer</h4><ul class="small"><li>adds a header with the <b>source and destination IP addresses</b> (found using <b>DNS</b>)</li><li>chooses the route; <b>routers</b> use <b>routing tables</b> to send each packet to the next router</li><li><b>connectionless</b>: no confirmation that a packet arrived — that is TCP's job</li></ul></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h4>Router vs switch</h4><p class="small">A <b>switch</b> forwards frames inside one network using MAC addresses (data link layer only). A <b>router</b> also works at the network layer: it reads IP addresses and decides the route between networks.</p></div>
+    <div class="panel"><h4>MAC address</h4><p class="small">A unique <b>48-bit</b> identifier of a network card, written as 6 pairs of hex digits, e.g. <code>00-1C-B3-4F-25-FF</code>: the first half is the <b>manufacturer code</b>, the second half the <b>serial number</b>. A new network card means a new MAC address.</p></div>
+  </div>
+
+  <h2>Application layer protocols</h2>
+  <div class="scroll"><table class="t">
+    <thead><tr><th class="l">Protocol</th><th class="l">Used for</th></tr></thead>
+    <tbody>
+      <tr><td class="l"><b>HTTP / HTTPS</b></td><td class="l">transferring web pages (hypertext) between a web server and a browser; HTTPS is encrypted with TLS</td></tr>
+      <tr><td class="l"><b>FTP</b></td><td class="l">transferring files between a client and a server (upload / download)</td></tr>
+      <tr><td class="l"><b>SMTP</b></td><td class="l"><b>sending</b> email towards the recipient's mail server and between mail servers (a “push” protocol)</td></tr>
+      <tr><td class="l"><b>POP3</b></td><td class="l"><b>receiving</b> email: downloads it to one device and (usually) deletes it from the server</td></tr>
+      <tr><td class="l"><b>IMAP</b></td><td class="l"><b>receiving</b> email: keeps it on the server, synchronised on all your devices</td></tr>
+      <tr><td class="l"><b>BitTorrent</b></td><td class="l"><b>peer-to-peer</b> file sharing: the file is split into small pieces downloaded from many peers at once</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid2">
+    <div class="panel"><h4>HTTP request</h4><p class="small">Format: <code>&lt;method&gt; &lt;URL&gt; &lt;version&gt;</code> then CR LF (end of line). Methods: <b>GET</b> — ask for a page, <b>POST</b> — send data (e.g. a form), <b>DELETE</b> — remove a resource. HTTP is client–server: the browser asks, the web server answers.</p></div>
+    <div class="panel"><h4>Email and FTP</h4><p class="small"><b>SMTP</b> is a <b>push</b> protocol (it pushes mail towards the server); <b>POP3</b> and <b>IMAP</b> are <b>pull</b> protocols (the client asks the server). <b>FTP</b> keeps a separate <b>control</b> connection (commands) and <b>data</b> connection (the file), so it works between different operating systems and file systems.</p></div>
+  </div>
+  <h3>Peer-to-peer and BitTorrent</h3>
+  <p>In a <b>peer-to-peer</b> network there is no central server: every peer is both a <b>client</b> (downloads pieces) and a <b>server</b> (uploads pieces to others). BitTorrent answers three questions: <b>finding peers</b> — ask a tracker (or a DHT) for the list of peers; <b>fast downloads</b> — the file is split into pieces downloaded from many peers at once while you upload the pieces you have; <b>fairness</b> — <b>tit-for-tat</b>: peers upload first to those who upload back.</p>
+  <div class="example"><b>BitTorrent words</b> <b>Swarm</b> — all peers sharing one file. <b>Seed</b> — a peer with the whole file. <b>Leech</b> — a peer that downloads but uploads little. <b>Tracker</b> — a server that keeps a list of peers in the swarm. <b>Torrent file</b> — small file with metadata and the tracker address.</div>
+
+  <h2>Circuit switching and packet switching</h2>
+  <div class="scroll"><table class="t">
+    <thead><tr><th class="l"></th><th class="l">Circuit switching</th><th class="l">Packet switching</th></tr></thead>
+    <tbody>
+      <tr><td class="l"><b>Path</b></td><td class="l">a dedicated path is set up before sending and kept for the whole communication</td><td class="l">no dedicated path; each packet is routed independently</td></tr>
+      <tr><td class="l"><b>Order</b></td><td class="l">data arrives in order</td><td class="l">packets may arrive out of order; reassembled using sequence numbers</td></tr>
+      <tr><td class="l"><b>Bandwidth</b></td><td class="l">whole bandwidth of the circuit; wasted when nobody talks</td><td class="l">links are shared by many users</td></tr>
+      <tr><td class="l"><b>Faults</b></td><td class="l">if a link fails, the connection is lost</td><td class="l">packets are rerouted around a failed link</td></tr>
+      <tr><td class="l"><b>Good for</b></td><td class="l">real-time voice/video where delay must be steady</td><td class="l">the internet: email, web, files</td></tr>
+    </tbody>
+  </table></div>
+  <div class="diagram" data-d="packets"></div>
+  <div class="example"><b>How circuit switching works</b>
+    <ol class="steps"><li>The sender identifies the receiver.</li><li>The network checks that the receiver is ready.</li><li>A chain of connections (a circuit) is set up through the switches.</li><li>Data is transmitted along that circuit.</li><li>When the transfer is finished, the circuit is taken down.</li></ol></div>
+  <div class="example"><b>How packet switching works</b>
+    <ol class="steps"><li>The message is split into <b>packets</b>.</li><li>Each packet gets a <b>header</b>: source and destination IP address, sequence number, size, hop limit, checksum.</li><li><b>Routers</b> send each packet along the best route available at that moment — packets may take different routes.</li><li>The receiver puts the packets back in order and asks for any missing packets again.</li></ol></div>
+  <div class="panel tool" id="drill-proto"></div>
+
+  <div class="extras">
+    <div class="panel mistakes"><h4>Common mistakes</h4><ul class="small"><li>Saying SMTP is used to <b>receive</b> email — it only sends; POP3/IMAP receive.</li><li>Putting IP in the transport layer — IP is the <b>Internet</b> layer, TCP the transport layer.</li><li>Saying packets always arrive in order — they can arrive out of order and are reordered.</li></ul></div>
+  </div>
+
+  <h2>I can…</h2>
+  <ul class="cando" data-topic="network">
+    <li><input type="checkbox" id="cn1"><label for="cn1">explain why protocols are essential</label></li>
+    <li><input type="checkbox" id="cn2"><label for="cn2">name the four TCP/IP layers in order and say what each does</label></li>
+    <li><input type="checkbox" id="cn3"><label for="cn3">match HTTP, FTP, SMTP, POP3, IMAP and BitTorrent to their uses</label></li>
+    <li><input type="checkbox" id="cn4"><label for="cn4">explain packet switching and compare it with circuit switching</label></li>
+  </ul>
+</section>
+
+<!-- =============================== CPU =============================== -->
+<section class="page" id="p-cpu" data-route="cpu" hidden>
+  <div class="page-head">
+    <div class="eyebrow">Unit 15 · Hardware and virtual machines <span class="obj">11.HVM.20 – 11.HVM.24</span></div>
+    <h1>Processors, parallel computing and virtual machines</h1>
+    <p class="lede">Two ways to design an instruction set, how pipelining makes a CPU faster, Flynn's four architectures, and how one computer can run inside another.</p>
+  </div>
+  <div class="panel slides" data-topic="cpu"></div>
+  <details class="ru"><summary>Кратко по-русски</summary><p><b>RISC</b> — мало простых команд фиксированной длины, обычно за 1 такт, много регистров, легко строить конвейер. <b>CISC</b> — много сложных команд разной длины, могут занимать много тактов. <b>Конвейер</b>: пока одна команда выполняется, следующая декодируется, ещё одна выбирается — нужно k + n − 1 тактов вместо k × n. Классификация Флинна: SISD, <b>SIMD</b> (одна команда — много данных, GPU), MISD, <b>MIMD</b> (многоядерный ПК). <b>Виртуальная машина</b> — программа, имитирующая компьютер: гостевая ОС работает внутри хостовой.</p></details>
+
+  <h2>RISC and CISC</h2>
+  <div class="scroll"><table class="t">
+    <thead><tr><th class="l">RISC (Reduced Instruction Set)</th><th class="l">CISC (Complex Instruction Set)</th></tr></thead>
+    <tbody>
+      <tr><td class="l">fewer, simpler instructions</td><td class="l">many instructions, some very complex</td></tr>
+      <tr><td class="l">fixed-length instructions</td><td class="l">variable-length instructions</td></tr>
+      <tr><td class="l">most instructions take <b>one clock cycle</b></td><td class="l">instructions may take <b>many clock cycles</b></td></tr>
+      <tr><td class="l">few, simple addressing modes</td><td class="l">many complex addressing modes</td></tr>
+      <tr><td class="l">many general-purpose registers</td><td class="l">fewer registers</td></tr>
+      <tr><td class="l">only LOAD/STORE access memory</td><td class="l">many instructions can access memory</td></tr>
+      <tr><td class="l">hard-wired control unit; <b>easy to pipeline</b></td><td class="l">often microprogrammed; harder to pipeline</td></tr>
+      <tr><td class="l">more work for the compiler, longer programs</td><td class="l">shorter programs, less work for the compiler</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">Examples: RISC — ARM chips in phones; CISC — Intel/AMD x86 in most laptops.</p>
+
+  <h2>Pipelining</h2>
+  <p><b>Pipelining</b> is instruction-level parallelism: while one instruction is being executed, the next one is decoded and the one after that is fetched. A 5-stage pipeline: <b>IF</b> instruction fetch → <b>ID</b> instruction decode → <b>OF</b> operand fetch → <b>IE</b> instruction execute → <b>WB</b> write back.</p>
+  <p class="formula">n instructions, k stages: with pipelining <b>k + n − 1</b> cycles, without <b>k × n</b> cycles</p>
+  <div class="panel tool" id="tool-pipe"></div>
+  <div class="tip"><b>Interrupts and pipelining.</b> When an interrupt arrives, the instructions already in the pipeline can be <b>allowed to finish</b> (or are discarded / flushed), the register contents are saved, then the interrupt service routine is loaded into the pipeline.</div>
+
+  <h2>Flynn's four architectures</h2>
+  <div class="scroll"><table class="t">
+    <thead><tr><th class="l">Type</th><th class="l">Meaning</th><th class="l">Example</th></tr></thead>
+    <tbody>
+      <tr><td class="l"><b>SISD</b></td><td class="l">Single Instruction, Single Data — one processor, one instruction on one data item at a time</td><td class="l">early single-core computers</td></tr>
+      <tr><td class="l"><b>SIMD</b></td><td class="l">Single Instruction, Multiple Data — the same instruction on many data items at once (array/vector processors)</td><td class="l">GPU changing the brightness of every pixel; sound processing</td></tr>
+      <tr><td class="l"><b>MISD</b></td><td class="l">Multiple Instruction, Single Data — different instructions on the same data</td><td class="l">rare: fault-tolerant systems (space shuttle flight control)</td></tr>
+      <tr><td class="l"><b>MIMD</b></td><td class="l">Multiple Instruction, Multiple Data — several processors, each with its own instructions and data</td><td class="l">multi-core PC running several programs; supercomputers</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="diagram" data-d="flynn"></div>
+  <h2>Massively parallel computers</h2>
+  <ul>
+    <li>A <b>very large number</b> of processors (thousands) that work <b>at the same time</b> on parts of <b>one</b> problem.</li>
+    <li>Based on the <b>MIMD</b> architecture; the processing units are linked by a <b>network</b> so they can communicate and work together.</li>
+    <li>Used in <b>supercomputers</b> for very large, complex tasks. <b>Cluster computing</b>: many separate computers connected to work as one powerful system.</li>
+  </ul>
+
+  <h2>Virtual machines</h2>
+  <p>A <b>virtual machine</b> is software that <b>emulates</b> a complete computer. A <b>guest</b> operating system runs inside the VM; the real machine runs the <b>host</b> OS. The virtual-machine software runs on the host and lets each guest OS use the real hardware. Example from our slides: Linux running on a Mac.</p>
+  <div class="grid2">
+    <div class="panel"><h4>Benefits</h4><ul class="small"><li>several different OSs on one computer</li><li>a crash in the guest does not affect the host</li><li>safe testing of new software or viruses (sandbox)</li><li>run old software that needs an old OS (emulation)</li><li>save money on hardware</li></ul></div>
+    <div class="panel"><h4>Limitations</h4><ul class="small"><li>slower than real hardware</li><li>may not behave exactly like real hardware</li><li>needs a powerful host: memory and storage are shared</li><li>building a VM can be complex</li></ul></div>
+  </div>
+  <div class="panel tool" id="drill-cpu"></div>
+
+  <div class="extras">
+    <div class="panel mistakes"><h4>Common mistakes</h4><ul class="small"><li>“RISC programs are shorter” — no, RISC programs need <b>more</b> instructions; CISC programs are shorter.</li><li>Using k × n cycles for a pipeline — it is <b>k + n − 1</b>.</li><li>Calling a multi-core PC SIMD — different programs on different cores is <b>MIMD</b>.</li></ul></div>
+  </div>
+
+  <h2>I can…</h2>
+  <ul class="cando" data-topic="cpu">
+    <li><input type="checkbox" id="cc1"><label for="cc1">compare RISC and CISC</label></li>
+    <li><input type="checkbox" id="cc2"><label for="cc2">fill a pipeline table and work out the number of clock cycles</label></li>
+    <li><input type="checkbox" id="cc3"><label for="cc3">describe SISD, SIMD, MISD, MIMD with examples</label></li>
+    <li><input type="checkbox" id="cc4"><label for="cc4">describe massively parallel computers</label></li>
+    <li><input type="checkbox" id="cc5"><label for="cc5">explain host/guest and the benefits and limitations of VMs</label></li>
+  </ul>
+</section>
+
+<!-- =============================== LOGIC =============================== -->
+<section class="page" id="p-logic" data-route="logic" hidden>
+  <div class="page-head">
+    <div class="eyebrow">Unit 15 · Hardware and virtual machines <span class="obj">11.HVM.25 – 11.HVM.27</span></div>
+    <h1>Logic circuits and Boolean algebra</h1>
+    <p class="lede">Adders do arithmetic, flip-flops remember bits, and Boolean algebra makes circuits smaller.</p>
+  </div>
+  <div class="panel slides" data-topic="logic"></div>
+  <details class="ru"><summary>Кратко по-русски</summary><p><b>Полусумматор</b> складывает 2 бита: S = A XOR B, C = A AND B. <b>Полный сумматор</b> складывает 3 бита (с переносом) и собирается из двух полусумматоров и OR. <b>Триггер</b> хранит 1 бит: у SR-триггера S = R = 1 — запрещённое состояние; у JK-триггера J = K = 1 переключает выход, и он работает по тактовому сигналу. <b>Законы булевой алгебры</b> (де Моргана, поглощения, дистрибутивный и др.) упрощают выражения; на экзамене показывайте каждый шаг и проверяйте ответ таблицей истинности.</p></details>
+
+  <h2>Notation</h2>
+  <p><code>A.B</code> = A AND B &nbsp;·&nbsp; <code>A + B</code> = A OR B &nbsp;·&nbsp; <code>A̅</code> = NOT A &nbsp;·&nbsp; <code>A ⊕ B</code> = A XOR B. On this site you can type NOT as <code>A'</code> or <code>!A</code>.</p>
+
+  <h2>Half adder and full adder</h2>
+  <div class="grid2">
+    <div class="panel"><h4>Half adder · adds 2 bits</h4>
+      <div class="scroll"><table class="t mono"><tr><th>A</th><th>B</th><th>S</th><th>C</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td></tr></table></div>
+      <p class="small"><b>S = A ⊕ B</b> (sum, XOR gate) · <b>C = A.B</b> (carry, AND gate)</p></div>
+    <div class="panel"><h4>Full adder · adds 3 bits (A, B, carry in)</h4>
+      <div class="scroll"><table class="t mono"><tr><th>A</th><th>B</th><th>Cin</th><th>S</th><th>Cout</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></table></div>
+      <p class="small">Made from <b>two half adders and an OR gate</b>. S = A ⊕ B ⊕ Cin. Full adders joined in a chain add whole binary numbers.</p></div>
+  </div>
+  <div class="diagram" data-d="adder"></div>
+  <div class="tip"><b>Shortcut:</b> count the 1s in the inputs. S = 1 when the count is odd; Carry = 1 when the count is 2 or 3.</div>
+
+  <h2>Flip-flops (sequential circuits)</h2>
+  <p>In a <b>combinational</b> circuit the output depends only on the inputs now. In a <b>sequential</b> circuit the output also depends on the <b>previous output</b> — it has memory. A <b>flip-flop</b> stores <b>one bit</b>; flip-flops are used in registers, static RAM and counters.</p>
+  <div class="grid2">
+    <div class="panel"><h4>SR flip-flop</h4>
+      <div class="scroll"><table class="t"><tr><th>S</th><th>R</th><th class="l">Q</th></tr><tr><td>0</td><td>0</td><td class="l">no change (keeps the stored bit)</td></tr><tr><td>1</td><td>0</td><td class="l">Q = 1 (set)</td></tr><tr><td>0</td><td>1</td><td class="l">Q = 0 (reset)</td></tr><tr><td>1</td><td>1</td><td class="l"><b>invalid</b> — Q and Q̅ would be the same</td></tr></table></div></div>
+    <div class="panel"><h4>JK flip-flop</h4>
+      <div class="scroll"><table class="t"><tr><th>J</th><th>K</th><th class="l">Q after the clock pulse</th></tr><tr><td>0</td><td>0</td><td class="l">no change</td></tr><tr><td>1</td><td>0</td><td class="l">Q = 1 (set)</td></tr><tr><td>0</td><td>1</td><td class="l">Q = 0 (reset)</td></tr><tr><td>1</td><td>1</td><td class="l"><b>toggle</b> — Q changes to its opposite</td></tr></table></div></div>
+  </div>
+  <div class="exam-tip">“Why is a JK flip-flop better than an SR flip-flop?” — the JK has <b>no invalid state</b> (J = K = 1 toggles), and it is <b>clocked</b>, so all flip-flops change state at the same time.</div>
+  <div class="panel tool" id="tool-ff"></div>
+
+  <h2>Boolean algebra laws</h2>
+  <div class="scroll"><table class="t mono">
+    <thead><tr><th class="l">Law</th><th class="l">AND form</th><th class="l">OR form</th></tr></thead>
+    <tbody>
+      <tr><td class="l">Identity</td><td class="l">1.A = A</td><td class="l">0 + A = A</td></tr>
+      <tr><td class="l">Null</td><td class="l">0.A = 0</td><td class="l">1 + A = 1</td></tr>
+      <tr><td class="l">Idempotent</td><td class="l">A.A = A</td><td class="l">A + A = A</td></tr>
+      <tr><td class="l">Inverse</td><td class="l">A.A̅ = 0</td><td class="l">A + A̅ = 1</td></tr>
+      <tr><td class="l">Commutative</td><td class="l">A.B = B.A</td><td class="l">A + B = B + A</td></tr>
+      <tr><td class="l">Associative</td><td class="l">(A.B).C = A.(B.C)</td><td class="l">(A + B) + C = A + (B + C)</td></tr>
+      <tr><td class="l">Distributive</td><td class="l">A.(B + C) = A.B + A.C</td><td class="l">A + B.C = (A + B).(A + C)</td></tr>
+      <tr><td class="l">Absorption</td><td class="l">A.(A + B) = A</td><td class="l">A + A.B = A</td></tr>
+      <tr><td class="l">De Morgan</td><td class="l">NOT(A.B) = A̅ + B̅</td><td class="l">NOT(A + B) = A̅.B̅</td></tr>
+      <tr><td class="l">Double complement</td><td class="l" colspan="2">NOT(A̅) = A</td></tr>
+      <tr><td class="l">Useful extra</td><td class="l" colspan="2">A + A̅.B = A + B</td></tr>
+    </tbody>
+  </table></div>
+  <div class="example"><b>Example · X = A.B + A.B̅ + A̅.B</b>
+    <ol class="steps"><li>A.(B + B̅) + A̅.B — distributive</li><li>A.1 + A̅.B = A + A̅.B — inverse, identity</li><li>A + B — the useful extra rule</li></ol></div>
+  <div class="example"><b>Example · W = NOT(A̅.B̅) . A̅</b>
+    <ol class="steps"><li>De Morgan: NOT(A̅.B̅) = A + B</li><li>(A + B).A̅ = A.A̅ + A̅.B — distributive</li><li>0 + A̅.B = <b>A̅.B</b> — inverse, identity</li></ol></div>
+  <div class="exam-tip">Always check your answer: fill a quick truth table for the start and the end expression — the outputs must be the same. The lab below does this for you.</div>
+  <div class="panel tool" id="tool-bool"></div>
+  <div class="panel tool" id="drill-bool"></div>
+  <div class="panel tool" id="drill-adder"></div>
+
+  <div class="extras">
+    <div class="panel mistakes"><h4>Common mistakes</h4><ul class="small"><li>Using OR for the carry of a half adder — the carry is <b>AND</b>.</li><li>De Morgan: changing the NOTs but forgetting to swap AND ↔ OR.</li><li>Skipping stages in a simplification — every stage can carry a mark; name the law.</li></ul></div>
+  </div>
+
+  <h2>I can…</h2>
+  <ul class="cando" data-topic="logic">
+    <li><input type="checkbox" id="cl1"><label for="cl1">complete truth tables for a half adder and a full adder</label></li>
+    <li><input type="checkbox" id="cl2"><label for="cl2">describe SR and JK flip-flops and their truth tables</label></li>
+    <li><input type="checkbox" id="cl3"><label for="cl3">explain combinational vs sequential circuits</label></li>
+    <li><input type="checkbox" id="cl4"><label for="cl4">simplify an expression with Boolean laws, showing every stage</label></li>
+  </ul>
+</section>
+
+<!-- =============================== OS =============================== -->
+<section class="page" id="p-os" data-route="os" hidden>
+  <div class="page-head">
+    <div class="eyebrow">Unit 16 · System software <span class="obj">11.SS.29 – 11.SS.32</span></div>
+    <h1>Operating systems</h1>
+    <p class="lede">The OS is the “invisible manager”: it shares the CPU, memory and devices between programs and hides the hardware from the user.</p>
+  </div>
+  <div class="panel slides" data-topic="os"></div>
+  <details class="ru"><summary>Кратко по-русски</summary><p>ОС максимально использует ресурсы: пока один процесс ждёт ввода-вывода, другой работает на процессоре; ОС управляет памятью и устройствами ввода-вывода (прерывания). Интерфейс, драйверы и API <b>скрывают сложность</b> оборудования. Состояния процесса: ready → running → ready (кончился квант) или blocked (ждёт ввод-вывод) → снова ready. <b>Страничная организация</b> — блоки одинакового размера (pages → frames), <b>сегментация</b> — логические блоки разного размера. <b>Виртуальная память</b> — диск используется как продолжение ОЗУ; слишком частая подкачка страниц — <b>thrashing</b>.</p></details>
+
+  <h2>Maximising the use of resources</h2>
+  <ul>
+    <li><b>CPU</b> — <b>multitasking</b> and <b>scheduling</b>: while one process waits for input/output, another one uses the CPU, so the CPU is never idle.</li>
+    <li><b>Memory</b> — memory management decides which processes are in RAM, protects them from each other, uses <b>virtual memory</b>.</li>
+    <li><b>Input/output</b> — I/O devices are very slow compared with the CPU (a keyboard ≈ 10 bytes per second). <b>Interrupts</b> let the CPU run another process instead of waiting for a device.</li>
+  </ul>
+
+  <h2>Hiding the complexity of the hardware</h2>
+  <ul>
+    <li>The <b>user interface</b> (GUI or command line): the user clicks an icon instead of giving instructions to the hardware.</li>
+    <li><b>Device drivers</b> translate general OS commands into commands for one particular device.</li>
+    <li><b>APIs</b> and system calls: programs ask the OS to “save a file” without knowing how the disk works.</li>
+    <li>The <b>file system</b> shows files and folders, not sectors and tracks.</li>
+  </ul>
+
+  <h2>Processes</h2>
+  <p>A <b>process</b> is a program that is being executed. The OS keeps a <b>Process Control Block (PCB)</b> for each process: process ID, state, register values, priority, memory used.</p>
+  <div class="scroll"><table class="t">
+    <thead><tr><th class="l">Transition</th><th class="l">Why it happens</th></tr></thead>
+    <tbody>
+      <tr><td class="l">new → <b>ready</b></td><td class="l">the process is loaded into memory and waits for the CPU</td></tr>
+      <tr><td class="l">ready → <b>running</b></td><td class="l">the scheduler gives the process the CPU</td></tr>
+      <tr><td class="l">running → <b>ready</b></td><td class="l">its time slice ends, or a higher-priority process needs the CPU (an interrupt)</td></tr>
+      <tr><td class="l">running → <b>blocked</b></td><td class="l">it waits for an I/O operation or a resource (e.g. data from the disk, keyboard input)</td></tr>
+      <tr><td class="l">blocked → <b>ready</b></td><td class="l">the I/O operation is finished / the resource is available</td></tr>
+    </tbody>
+  </table></div>
+  <div class="exam-tip">A blocked process <b>never</b> goes straight to running — it always goes back to <b>ready</b> first.</div>
+
+  <div class="diagram" data-d="states"></div>
+  <h3>Scheduling</h3>
+  <div class="scroll"><table class="t">
+    <tbody>
+      <tr><td class="l"><b>High-level scheduler</b></td><td class="l">decides which processes are admitted into memory</td></tr>
+      <tr><td class="l"><b>Medium-term scheduler</b></td><td class="l">moves a process back from memory to the disk when memory is crowded</td></tr>
+      <tr><td class="l"><b>Low-level scheduler</b></td><td class="l">selects a ready process to run on the CPU now</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Pre-emptive</b> scheduling lets the OS interrupt a running process; <b>non-pre-emptive</b> scheduling lets a process run until it finishes or gives up the CPU itself.</p>
+  <div class="scroll"><table class="t">
+    <thead><tr><th class="l">Algorithm</th><th class="l">Rule</th><th class="l">Type</th></tr></thead>
+    <tbody>
+      <tr><td class="l">First come first served (FCFS)</td><td class="l">in order of arrival</td><td class="l">non-pre-emptive</td></tr>
+      <tr><td class="l">Round robin (RR)</td><td class="l">each process gets a fixed <b>time slice</b> in turn</td><td class="l">pre-emptive</td></tr>
+      <tr><td class="l">Priority-based</td><td class="l">the process with the highest priority runs first</td><td class="l">either</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Priority can depend on: the estimated time to run, the estimated time left, how long the process has waited in the ready queue, and whether it is I/O bound or CPU bound.</p>
+  <div class="panel tool" id="tool-sched"></div>
+
+  <h3>Interrupts and context switching</h3>
+  <ol class="steps">
+    <li>At the end of each fetch–execute cycle the CPU checks for an interrupt.</li>
+    <li>If there is one with a higher priority, the current register values (PC and others) are saved — <b>context switching</b>.</li>
+    <li>The <b>interrupt service routine (ISR)</b> runs.</li>
+    <li>The saved values are restored and the original process continues.</li>
+  </ol>
+
+  <h2>Memory management</h2>
+  <div class="scroll"><table class="t">
+    <thead><tr><th class="l"></th><th class="l">Paging</th><th class="l">Segmentation</th></tr></thead>
+    <tbody>
+      <tr><td class="l">Blocks</td><td class="l">fixed-size <b>pages</b> (logical) in fixed-size <b>frames</b> (physical)</td><td class="l">variable-size <b>segments</b> that match parts of the program (a procedure, an array)</td></tr>
+      <tr><td class="l">Map</td><td class="l"><b>page table</b>: maps logical addresses (pages) to physical addresses (frames)</td><td class="l">each segment is loaded where there is space</td></tr>
+      <tr><td class="l">Problem</td><td class="l">—</td><td class="l">segments of different sizes leave gaps → <b>fragmentation</b>, slower system</td></tr>
+      <tr><td class="l">Decided by</td><td class="l">the hardware/OS (physical division)</td><td class="l">the programmer/compiler (logical division)</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>Virtual memory</b>: part of secondary storage is used as if it were RAM. Only the pages that are needed now are in RAM; the rest wait on the disk. Programs bigger than RAM can run, and more programs can run at once.</li>
+    <li><b>Disk thrashing</b>: pages are swapped in and out so often that the computer spends more time swapping than running processes — performance drops sharply.</li>
+  </ul>
+  <div class="diagram" data-d="paging"></div>
+  <div class="panel tool" id="drill-os"></div>
+
+  <div class="extras">
+    <div class="panel mistakes"><h4>Common mistakes</h4><ul class="small"><li>Moving a blocked process straight to running — it always goes back to <b>ready</b> first.</li><li>Calling paging a logical division — pages are a <b>physical</b>, fixed-size division; segments are logical.</li><li>Saying virtual memory “adds more RAM” — it uses secondary storage, which is much slower.</li></ul></div>
+  </div>
+
+  <h2>I can…</h2>
+  <ul class="cando" data-topic="os">
+    <li><input type="checkbox" id="co1"><label for="co1">explain how an OS maximises the use of CPU, memory and I/O</label></li>
+    <li><input type="checkbox" id="co2"><label for="co2">describe how the OS hides hardware complexity</label></li>
+    <li><input type="checkbox" id="co3"><label for="co3">explain process states, scheduling and interrupts</label></li>
+    <li><input type="checkbox" id="co4"><label for="co4">compare paging and segmentation; explain virtual memory and thrashing</label></li>
+  </ul>
+</section>
+
+<!-- =============================== TRANSLATORS =============================== -->
+<section class="page" id="p-translators" data-route="translators" hidden>
+  <div class="page-head">
+    <div class="eyebrow">Unit 16 · System software <span class="obj">11.SS.33 – 11.SS.36</span></div>
+    <h1>Translators, BNF and Reverse Polish Notation</h1>
+    <p class="lede">How source code becomes something the computer can run, how we describe the grammar of a language, and why compilers like RPN.</p>
+  </div>
+  <div class="panel slides" data-topic="translators"></div>
+  <details class="ru"><summary>Кратко по-русски</summary><p><b>Интерпретатор</b> анализирует и сразу выполняет программу по одной инструкции, не создавая объектный код. <b>Компилятор</b> переводит программу целиком: лексический анализ (токены, таблица символов, удаление пробелов и комментариев) → синтаксический анализ (проверка по правилам грамматики) → генерация кода → оптимизация. <b>BNF</b> описывает грамматику: <code>::=</code> «определяется как», <code>|</code> «или», рекурсия даёт повторение. В <b>обратной польской записи</b> оператор пишется после операндов; её вычисляют с помощью стека, без скобок и приоритетов.</p></details>
+
+  <h2>How an interpreter runs a program</h2>
+  <p>An interpreter does <b>not</b> produce a translated version of the whole program. It repeats, for <b>each statement</b>:</p>
+  <ol class="steps"><li>read and analyse the statement (check its syntax)</li><li>if there is an error, stop and report it</li><li>execute it — by calling pre-written machine-code routines (or via intermediate code)</li><li>go to the next statement</li></ol>
+
+  <h2>Stages of compilation</h2>
+  <div class="scroll"><table class="t">
+    <thead><tr><th class="l">Stage</th><th class="l">What happens</th></tr></thead>
+    <tbody>
+      <tr><td class="l"><b>1. Lexical analysis</b></td><td class="l">removes whitespace and comments; splits the code into <b>tokens</b>; adds identifiers to the <b>symbol table</b>; reports invalid symbols</td></tr>
+      <tr><td class="l"><b>2. Syntax analysis</b></td><td class="l">checks the tokens against the <b>grammar rules</b> (parsing); builds a parse tree; reports syntax errors</td></tr>
+      <tr><td class="l"><b>3. Code generation</b></td><td class="l">produces <b>object code</b> (machine code or intermediate code)</td></tr>
+      <tr><td class="l"><b>4. Optimisation</b></td><td class="l">makes the code use <b>fewer instructions</b> → runs faster and uses less memory (e.g. removes duplicated or unused code)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">Lexical + syntax analysis = the “front end” (depends on the language); code generation + optimisation = the “back end” (depends on the processor).</p>
+
+  <div class="diagram" data-d="compile"></div>
+  <h2>Backus-Naur Form (BNF)</h2>
+  <p><code>::=</code> “is defined as” · <code>|</code> “or” · <code>&lt;name&gt;</code> a non-terminal (defined by another rule) · symbols like <code>X</code>, <code>1</code> are terminals.</p>
+<pre class="code">&lt;symbol&gt; ::= # | @
+&lt;letter&gt; ::= P | Q | R
+&lt;tag&gt;    ::= &lt;symbol&gt;&lt;letter&gt; | &lt;tag&gt;&lt;letter&gt;</pre>
+  <p>The second rule for <code>&lt;tag&gt;</code> is <b>recursive</b>: it refers to itself, so a tag is exactly one symbol followed by <b>any number</b> (at least one) of letters. <b>Valid:</b> #P, @QR, #PPQ. <b>Invalid:</b> P# (starts with a letter), ##P (two symbols), @ (no letter).</p>
+  <div class="example"><b>Writing a recursive rule</b> Every recursive rule needs a <b>base case</b> (stops the recursion) and a <b>recursive case</b> (refers to the rule itself), e.g. <code>&lt;word&gt; ::= &lt;letter&gt; | &lt;letter&gt;&lt;word&gt;</code>.</div>
+  <p><b>Syntax diagrams</b> show the same rules as pictures: <b>rectangles</b> are non-terminals, <b>ovals/circles</b> are terminals, arrows show the allowed paths; a loop back means “repeat”.</p>
+  <div class="diagram" data-d="syntax"></div>
+  <div class="panel tool" id="tool-bnf"></div>
+
+  <h2>Reverse Polish Notation (RPN)</h2>
+  <p>In RPN (postfix) the operator comes <b>after</b> its operands: <code>a + b</code> → <code>a b +</code>. RPN needs <b>no brackets</b> and <b>no precedence rules</b>; it is read left to right and evaluated with a <b>stack</b>, so compilers and interpreters use it.</p>
+  <div class="grid2">
+    <div class="example"><b>Infix → RPN · (x − y) / (z + w)</b>
+      <ol class="steps"><li>brackets first: x − y → <code>x y −</code></li><li>z + w → <code>z w +</code></li><li>then the / : <code>x y − z w + /</code></li></ol></div>
+    <div class="example"><b>Evaluate · 9 2 − 3 4 + *</b>
+      <ol class="steps"><li>push 9, 2; − : pop 2 and 9, push 9 − 2 = 7</li><li>push 3, 4; + : pop 4 and 3, push 7 → [7, 7]</li><li>* : pop 7 and 7, push <b>49</b></li></ol></div>
+  </div>
+  <div class="exam-tip">For − and / the order matters: pop the top (second operand) <b>first</b>. In <code>a b −</code> the answer is a − b, not b − a.</div>
+  <div class="panel tool" id="tool-rpn"></div>
+  <div class="panel tool" id="drill-rpn"></div>
+  <div class="panel tool" id="drill-rpneval"></div>
+
+  <div class="extras">
+    <div class="panel mistakes"><h4>Common mistakes</h4><ul class="small"><li>Saying an interpreter produces object code — it does <b>not</b>.</li><li>Mixing up lexical analysis (tokens, symbol table) and syntax analysis (grammar rules).</li><li>RPN with − and /: popping in the wrong order. <code>a b −</code> means a − b.</li><li>Writing a recursive BNF rule with no base case.</li></ul></div>
+  </div>
+
+  <h2>I can…</h2>
+  <ul class="cando" data-topic="translators">
+    <li><input type="checkbox" id="cr1"><label for="cr1">explain how an interpreter runs code without making object code</label></li>
+    <li><input type="checkbox" id="cr2"><label for="cr2">describe the four stages of compilation</label></li>
+    <li><input type="checkbox" id="cr3"><label for="cr3">read and write BNF rules (including recursion) and syntax diagrams</label></li>
+    <li><input type="checkbox" id="cr4"><label for="cr4">convert between infix and RPN and evaluate RPN with a stack</label></li>
+  </ul>
+</section>
+
+<!-- =============================== SECURITY =============================== -->
+<section class="page" id="p-security" data-route="security" hidden>
+  <div class="page-head">
+    <div class="eyebrow">Unit 17 · Security <span class="obj">11.S.37 – 11.S.40</span></div>
+    <h1>Encryption, signatures and certificates</h1>
+    <p class="lede">Alice wants to send Bob a message. Eve is listening. How do they keep it secret, prove who sent it, and show it was not changed?</p>
+  </div>
+  <div class="panel slides" data-topic="security"></div>
+  <details class="ru"><summary>Кратко по-русски</summary><p><b>Симметричное</b> шифрование — один общий секретный ключ: быстро, но ключ трудно безопасно передать. <b>Асимметричное</b> — пара ключей: открытый (public) и закрытый (private). Секретное сообщение шифруют <b>открытым ключом получателя</b>; подпись делают <b>закрытым ключом отправителя</b> над хешем (дайджестом) сообщения. <b>Цифровой сертификат</b> от удостоверяющего центра (CA) подтверждает, что открытый ключ принадлежит владельцу. <b>SSL/TLS</b>: рукопожатие (сертификат, сеансовый ключ), затем данные шифруются симметричным сеансовым ключом.</p></details>
+
+  <h2>Key terms</h2>
+  <div class="scroll"><table class="t">
+    <tbody>
+      <tr><td class="l"><b>Plaintext</b></td><td class="l">the original data before encryption</td></tr>
+      <tr><td class="l"><b>Ciphertext</b></td><td class="l">the data after encryption — unreadable without the key</td></tr>
+      <tr><td class="l"><b>Cipher</b></td><td class="l">the algorithm used to encrypt and decrypt</td></tr>
+      <tr><td class="l"><b>Key</b></td><td class="l">the value used by the cipher to encrypt / decrypt</td></tr>
+      <tr><td class="l"><b>Confidentiality</b></td><td class="l">only the intended receiver can read the data</td></tr>
+      <tr><td class="l"><b>Authenticity</b></td><td class="l">the data really comes from who it says</td></tr>
+      <tr><td class="l"><b>Integrity</b></td><td class="l">the data has not been changed on the way</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Symmetric and asymmetric encryption</h2>
+  <div class="scroll"><table class="t">
+    <thead><tr><th class="l"></th><th class="l">Symmetric</th><th class="l">Asymmetric</th></tr></thead>
+    <tbody>
+      <tr><td class="l">Keys</td><td class="l"><b>one</b> shared secret key encrypts and decrypts</td><td class="l">a <b>pair</b>: a public key and a matching private key</td></tr>
+      <tr><td class="l">Sharing</td><td class="l">the key must be sent secretly — the <b>key distribution problem</b></td><td class="l">the public key can be shared openly; the private key never leaves its owner</td></tr>
+      <tr><td class="l">Speed</td><td class="l">faster</td><td class="l">slower</td></tr>
+      <tr><td class="l">Best for</td><td class="l">large amounts of data</td><td class="l">short data, e.g. sending a symmetric key safely</td></tr>
+    </tbody>
+  </table></div>
+  <div class="example"><b>Confidential message · Alice → Bob</b>
+    <ol class="steps"><li>Bob gives everyone his <b>public key</b> (an open padlock).</li><li>Alice encrypts the message with <b>Bob's public key</b>.</li><li>Only <b>Bob's private key</b> can decrypt it — Eve has the public key, but it cannot decrypt.</li></ol></div>
+
+  <div class="diagram" data-d="asym"></div>
+  <h2>Digital signatures</h2>
+  <ol class="steps">
+    <li>Alice puts the message through a <b>hashing algorithm</b> → a short <b>message digest</b>.</li>
+    <li>She encrypts the digest with <b>her own private key</b> → the <b>digital signature</b>, sent with the message.</li>
+    <li>Bob decrypts the signature with <b>Alice's public key</b> → the original digest.</li>
+    <li>Bob hashes the message he received himself and <b>compares</b> the two digests.</li>
+    <li>The same → the message is from Alice (<b>authentic</b>) and <b>not changed</b> (integrity). Different → it was changed, or it is not from Alice.</li>
+  </ol>
+  <div class="exam-tip">Which key? <b>Encrypting for secrecy</b> → the <b>receiver's public</b> key. <b>Signing</b> → the <b>sender's private</b> key. The digest is encrypted instead of the whole message because it is <b>short</b>, so it is much faster.</div>
+
+  <div class="diagram" data-d="sign"></div>
+  <h2>Digital certificates</h2>
+  <p>A signature only proves the message came from <i>whoever gave you the public key</i>. A <b>digital certificate</b>, issued by a trusted <b>Certificate Authority (CA)</b>, proves that a public key really belongs to its owner.</p>
+  <ol class="steps"><li>The organisation contacts a CA and sends its <b>public key</b> and identity details.</li><li>The CA <b>checks the identity</b>.</li><li>The CA creates the certificate with the public key and <b>signs it with the CA's private key</b>.</li><li>The organisation puts the certificate on its website; browsers check it with the <b>CA's public key</b>.</li></ol>
+  <p class="small"><b>A certificate contains:</b> owner's name, owner's <b>public key</b>, CA name, serial number, valid from / expiry date, the CA's digital signature.</p>
+
+  <h2>SSL and TLS</h2>
+  <p><b>SSL</b> (Secure Sockets Layer) and its newer, safer version <b>TLS</b> (Transport Layer Security) secure data sent between a client (browser) and a server: they <b>encrypt</b> it, check the server is <b>authentic</b>, and check <b>integrity</b>. You see <b>https://</b> and a padlock.</p>
+  <ol class="steps"><li>The browser asks the server for a secure connection.</li><li>The server sends its <b>digital certificate</b> with its <b>public key</b>.</li><li>The browser checks the certificate (valid, from a trusted CA, not expired).</li><li>The browser makes a <b>session key</b>, encrypts it with the server's public key and sends it (the <b>handshake</b>).</li><li>Both sides now encrypt all data with the <b>symmetric session key</b> — fast.</li></ol>
+  <p class="small">TLS has two layers: the <b>handshake protocol</b> (authentication, agreeing keys) and the <b>record protocol</b> (encrypts the data, checks integrity). TLS is recommended because SSL has known security weaknesses.</p>
+
+  <div class="diagram" data-d="tls"></div>
+  <div class="panel tool" id="tool-caesar"></div>
+  <div class="panel tool" id="drill-keys"></div>
+
+  <div class="extras">
+    <div class="panel mistakes"><h4>Common mistakes</h4><ul class="small"><li>Encrypting a secret message with the <b>sender's</b> key — use the <b>receiver's public</b> key.</li><li>Signing with a public key — a signature uses the <b>sender's private</b> key.</li><li>Thinking the certificate contains the private key — it contains the <b>public</b> key.</li><li>Thinking TLS encrypts all data asymmetrically — after the handshake it uses a <b>symmetric</b> session key.</li></ul></div>
+  </div>
+
+  <h2>I can…</h2>
+  <ul class="cando" data-topic="security">
+    <li><input type="checkbox" id="cs1"><label for="cs1">define plaintext, ciphertext, cipher, key</label></li>
+    <li><input type="checkbox" id="cs2"><label for="cs2">compare symmetric and asymmetric encryption and say which key is used</label></li>
+    <li><input type="checkbox" id="cs3"><label for="cs3">explain digital signatures and digital certificates step by step</label></li>
+    <li><input type="checkbox" id="cs4"><label for="cs4">explain SSL/TLS and the handshake</label></li>
+  </ul>
+</section>
+
+<!-- =============================== GRAPHS =============================== -->
+<section class="page" id="p-graphs" data-route="graphs" hidden>
+  <div class="page-head">
+    <div class="eyebrow">Unit 18 · Artificial intelligence <span class="obj">11.AI.41 – 11.AI.42</span></div>
+    <h1>Graphs, Dijkstra and A*</h1>
+    <p class="lede">How do Yandex Maps and 2GIS find the way? They turn the city into a graph and search it.</p>
+  </div>
+  <div class="panel slides" data-topic="graphs"></div>
+  <details class="ru"><summary>Кратко по-русски</summary><p><b>Граф</b> — узлы и рёбра с весами; в ИИ им описывают карты, состояния задач и нейросети. <b>Дейкстра</b>: у старта 0, у остальных ∞; каждый раз берём непосещённый узел с наименьшим расстоянием, отмечаем его и обновляем соседей, если нашёлся путь короче. <b>A*</b> делает то же, но выбирает узел с минимальным <b>f = g + h</b>, где h — эвристическая оценка оставшегося пути; поэтому он ищет в сторону цели и открывает меньше узлов. Если h никогда не завышает реальную стоимость, A* тоже находит кратчайший путь.</p></details>
+
+  <h2>Graphs in AI</h2>
+  <p>A <b>graph</b> is a set of <b>nodes</b> (vertices) joined by <b>edges</b>. Edges can have a <b>weight</b> (distance, time, cost) and a direction.</p>
+  <ul>
+    <li><b>Route finding</b>: towns/crossroads are nodes, roads are weighted edges.</li>
+    <li><b>State spaces</b>: each possible state of a puzzle or game is a node; a move is an edge. AI searches the graph for the goal state.</li>
+    <li><b>Neural networks</b> are graphs too: neurons are nodes, connections with weights are edges.</li>
+  </ul>
+
+  <h2>Dijkstra's algorithm</h2>
+  <ol class="steps">
+    <li>Distance of the start = 0, all other nodes = ∞.</li>
+    <li>Pick the <b>not-done</b> node with the <b>smallest</b> distance and mark it done.</li>
+    <li>For each neighbour: new = this node's distance + edge weight. If new &lt; stored distance → replace it and write down the route (previous node).</li>
+    <li>Repeat until every node is done (or the goal is done).</li>
+  </ol>
+  <div class="exam-tip">In the exam, <b>show your working</b>: a table with one row per step (visited node + updated distances). A path that looks short is not always shortest — always add up the numbers.</div>
+  <div class="panel tool" id="tool-dijk"></div>
+
+  <h2>A* algorithm</h2>
+  <p class="formula">f = g + h</p>
+  <ul>
+    <li><b>g</b> — the real cost already travelled from the start.</li>
+    <li><b>h</b> — a <b>heuristic</b>: an estimate of the cost left to the goal (e.g. straight-line or Manhattan distance).</li>
+    <li>A* works like Dijkstra but picks the node with the smallest <b>f</b> instead of the smallest g, so the search is <b>pulled towards the goal</b> and opens fewer nodes.</li>
+    <li>If h <b>never overestimates</b> the real cost (admissible), A* still finds the shortest path. If h = 0 everywhere, A* is exactly Dijkstra.</li>
+  </ul>
+  <div class="scroll"><table class="t">
+    <thead><tr><th class="l"></th><th class="l">Dijkstra</th><th class="l">A*</th></tr></thead>
+    <tbody>
+      <tr><td class="l">Picks</td><td class="l">smallest g</td><td class="l">smallest f = g + h</td></tr>
+      <tr><td class="l">Searches</td><td class="l">in all directions</td><td class="l">towards the goal</td></tr>
+      <tr><td class="l">Needs</td><td class="l">nothing extra</td><td class="l">a heuristic h</td></tr>
+      <tr><td class="l">Shortest path?</td><td class="l">yes (no negative weights)</td><td class="l">yes, if h never overestimates</td></tr>
+      <tr><td class="l">Used in</td><td class="l">Yandex Maps</td><td class="l">2GIS, games</td></tr>
+    </tbody>
+  </table></div>
+  <div class="panel tool" id="drill-astar"></div>
+
+  <div class="extras">
+    <div class="panel mistakes"><h4>Common mistakes</h4><ul class="small"><li>Not replacing a distance when a shorter route is found.</li><li>Choosing a node that is already done.</li><li>In A*, choosing the smallest h — choose the smallest <b>f = g + h</b>.</li></ul></div>
+  </div>
+
+  <h2>I can…</h2>
+  <ul class="cando" data-topic="graphs">
+    <li><input type="checkbox" id="cg1"><label for="cg1">explain how graphs are used in AI</label></li>
+    <li><input type="checkbox" id="cg2"><label for="cg2">trace Dijkstra's algorithm in a table and give the shortest distances</label></li>
+    <li><input type="checkbox" id="cg3"><label for="cg3">calculate f = g + h and choose the next node in A*</label></li>
+    <li><input type="checkbox" id="cg4"><label for="cg4">compare Dijkstra and A*</label></li>
+  </ul>
+</section>
+
+<!-- =============================== ML =============================== -->
+<section class="page" id="p-ml" data-route="ml" hidden>
+  <div class="page-head">
+    <div class="eyebrow">Unit 18 · Artificial intelligence <span class="obj">11.AI.43 – 11.AI.46</span></div>
+    <h1>Machine learning</h1>
+    <p class="lede"><b>Machine learning</b>: algorithms that learn from data, find patterns and make predictions or decisions — without being explicitly programmed with rules.</p>
+  </div>
+  <div class="panel slides" data-topic="ml"></div>
+  <details class="ru"><summary>Кратко по-русски</summary><p><b>Машинное обучение</b> — алгоритмы, которые учатся на данных, а не по заранее заданным правилам. <b>С учителем</b> — размеченные данные (классификация: категория; регрессия: число). <b>Без учителя</b> — поиск групп (кластеров) в неразмеченных данных. <b>С подкреплением</b> — агент учится методом проб и ошибок по наградам и штрафам. <b>Нейросеть</b>: входной, скрытые и выходной слои, связи с весами; <b>глубокое обучение</b> — много скрытых слоёв. <b>Обратное распространение ошибки</b>: сравниваем выход с правильным ответом, передаём ошибку назад по слоям и подправляем веса.</p></details>
+
+  <h2>Four methods</h2>
+  <div class="scroll"><table class="t">
+    <thead><tr><th class="l">Method</th><th class="l">Data</th><th class="l">Use it when…</th><th class="l">Examples</th></tr></thead>
+    <tbody>
+      <tr><td class="l"><b>Supervised</b></td><td class="l"><b>labelled</b> (input + correct answer)</td><td class="l">you have many examples with correct answers</td><td class="l">spam filter, handwriting, travel time</td></tr>
+      <tr><td class="l"><b>Unsupervised</b></td><td class="l"><b>unlabelled</b></td><td class="l">you want to find hidden groups (clusters); labelling is too expensive</td><td class="l">Google News groups, customer groups, “similar videos”</td></tr>
+      <tr><td class="l"><b>Reinforcement</b></td><td class="l">no data — <b>rewards and penalties</b> from trying</td><td class="l">a sequence of decisions; you can try many times</td><td class="l">game AI, a drone learning to land, self-driving cars</td></tr>
+      <tr><td class="l"><b>Deep learning</b></td><td class="l"><b>lots</b> of data</td><td class="l">complex data: images, speech, text</td><td class="l">Face ID, translators, ChatGPT</td></tr>
+    </tbody>
+  </table></div>
+  <p>Supervised learning gives two kinds of answer: <b>classification</b> → a category (spam / not spam); <b>regression</b> → a number (17 minutes).</p>
+  <div class="example"><b>Reinforcement learning words</b> An <b>agent</b> takes <b>actions</b> in an <b>environment</b> and gets a <b>reward</b> (+) or a <b>penalty</b> (−). It repeats thousands of times and learns which actions give the most reward over time.</div>
+
+  <div class="diagram" data-d="rl"></div>
+  <h2>Artificial neural networks</h2>
+  <ul>
+    <li>Layers of <b>neurons</b>: an <b>input layer</b>, one or more <b>hidden layers</b>, an <b>output layer</b>.</li>
+    <li>A neuron multiplies each input by a <b>weight</b>, adds them up (plus a <b>bias</b>) and passes the result through an <b>activation function</b>.</li>
+    <li>Learning = finding good weights. One neuron can learn AND or OR, but not XOR — for that you need hidden layers.</li>
+    <li><b>Deep learning</b> = a neural network with <b>many hidden layers</b>. Each layer learns more complex features than the one before (edges → shapes → faces). Nobody programs the features; it needs lots of data and powerful hardware (GPUs).</li>
+  </ul>
+  <div class="diagram" data-d="nn"></div>
+  <div class="panel tool" id="tool-neuron"></div>
+
+  <h2>Back propagation</h2>
+  <ol class="steps">
+    <li><b>Forward pass</b>: data goes through the layers → an output.</li>
+    <li><b>Error</b>: compare the output with the correct (expected) answer.</li>
+    <li><b>Back propagation</b>: send the error <b>backwards</b> through the layers and adjust every weight a little to reduce the error.</li>
+    <li><b>Repeat</b> thousands of times (epochs) until the error is small enough.</li>
+  </ol>
+  <div class="exam-tip">June 2023: “enables information related to errors produced by the neural network to be transmitted” = <b>back propagation</b>.</div>
+
+  <h2>Regression</h2>
+  <p><b>Regression</b> predicts a <b>continuous value</b> (a number) from input data, by finding the relationship between the variables. Example from our slides: Yandex / 2GIS use past trips and real travel times to predict the time of your trip (17 min). Classification gives a category; regression gives a number.</p>
+  <div class="panel tool" id="drill-ml"></div>
+
+  <div class="extras">
+    <div class="panel mistakes"><h4>Common mistakes</h4><ul class="small"><li>Saying unsupervised learning uses labels — it uses <b>unlabelled</b> data.</li><li>Saying reinforcement learning learns from a labelled data set — it learns from <b>rewards</b>.</li><li>Saying back propagation sends data forward — it sends the <b>error backwards</b> to change the weights.</li></ul></div>
+  </div>
+
+  <h2>I can…</h2>
+  <ul class="cando" data-topic="ml">
+    <li><input type="checkbox" id="cm1"><label for="cm1">explain supervised, unsupervised and reinforcement learning and choose one for a scenario</label></li>
+    <li><input type="checkbox" id="cm2"><label for="cm2">describe the structure of an artificial neural network</label></li>
+    <li><input type="checkbox" id="cm3"><label for="cm3">explain deep learning and where it is used</label></li>
+    <li><input type="checkbox" id="cm4"><label for="cm4">describe back propagation and regression</label></li>
+  </ul>
+</section>
+
+<!-- =============================== PRACTICE =============================== -->
+<section class="page" id="p-practice" data-route="practice" hidden>
+  <div class="page-head">
+    <div class="eyebrow">Practise</div>
+    <h1>Practice bank</h1>
+    <p class="lede">Cambridge-style questions like in our past papers. Write your answer in your notebook first, then open “Show answer” and compare with the mark scheme.</p>
+  </div>
+  <div class="tabs" id="pbTabs"></div>
+  <div id="pbList"></div>
+</section>
+
+<!-- =============================== SLIDES =============================== -->
+<section class="page" id="p-slides" data-route="slides" hidden>
+  <div class="page-head">
+    <div class="eyebrow">Revise</div>
+    <h1>All presentations</h1>
+    <p class="lede">The slides from our lessons. Press “Open PDF” to view them in the browser or save them.</p>
+  </div>
+  <div class="grid2" id="allSlides"></div>
+</section>
+
+<!-- =============================== SHEET =============================== -->
+<section class="page" id="p-sheet" data-route="sheet" hidden>
+  <div class="page-head">
+    <div class="eyebrow">Revise</div>
+    <h1>Cheat sheet</h1>
+    <p class="lede">The key facts on one page. Print it (Ctrl + P) and read it before the exam.</p>
+  </div>
+  <div class="grid2 sheet">
+    <div class="panel"><h3>Data types</h3><p class="small">Non-composite: enumerated, pointer (no reference to another type). Composite: record, set, array, class. Pointer: <code>^INTEGER</code>, <code>@x</code> address, <code>p^</code> value.</p></div>
+    <div class="panel"><h3>Files</h3><p class="small">Serial — arrival order. Sequential — key order. Random — hashed address. Sequential access = read from start; direct access = go straight there. Collision → next free address or overflow area.</p></div>
+    <div class="panel"><h3>Floating point</h3><p class="small">Value = mantissa × 2<sup>exponent</sup>. Mantissa sign bit = −1. Normalised: positive 01…, negative 10…; shift left → exponent − 1. Mantissa bits = precision, exponent bits = range.</p></div>
+    <div class="panel"><h3>TCP/IP</h3><p class="small">Application (HTTP, FTP, SMTP, POP3, IMAP, BitTorrent) · Transport (TCP) · Internet (IP) · Link. SMTP sends, POP3/IMAP receive (IMAP keeps mail on the server).</p></div>
+    <div class="panel"><h3>Processors</h3><p class="small">RISC: simple, 1 cycle, fixed length, many registers, pipelines well. Pipeline: k + n − 1 cycles. SIMD = same instruction, many data (GPU). MIMD = multicore.</p></div>
+    <div class="panel"><h3>Logic</h3><p class="small">Half adder S = A ⊕ B, C = A.B. Full adder = 2 half adders + OR. SR: S = R = 1 invalid. JK: J = K = 1 toggle. De Morgan: NOT(A.B) = A̅ + B̅, NOT(A + B) = A̅.B̅. A + A̅.B = A + B.</p></div>
+    <div class="panel"><h3>OS</h3><p class="small">Ready → running (scheduler) → ready (time slice ends) / blocked (waits for I/O) → ready. Paging: fixed pages/frames, page table. Segmentation: variable logical segments. Thrashing: too much swapping.</p></div>
+    <div class="panel"><h3>Translators</h3><p class="small">Compiler: lexical → syntax → code generation → optimisation. Interpreter: analyse + execute one statement at a time, no object code. BNF: <code>::=</code>, <code>|</code>, recursion. RPN: evaluate with a stack.</p></div>
+    <div class="panel"><h3>Security</h3><p class="small">Secret message → receiver's public key. Signature → sender's private key on the digest. Certificate: CA signs owner's public key. TLS: handshake (certificate, session key) then symmetric encryption.</p></div>
+    <div class="panel"><h3>AI</h3><p class="small">Dijkstra: smallest distance first. A*: smallest f = g + h. Supervised = labelled, unsupervised = clusters, reinforcement = rewards, deep = many hidden layers. Back propagation: error backwards, adjust weights.</p></div>
+  </div>
+</section>
+
+<!-- =============================== GLOSSARY =============================== -->
+<section class="page" id="p-glossary" data-route="glossary" hidden>
+  <div class="page-head">
+    <div class="eyebrow">Revise</div>
+    <h1>Glossary EN → RU</h1>
+    <p class="lede">Key words in English with a short meaning and the Russian term.</p>
+  </div>
+  <input type="text" id="glQ" class="gloss-search" placeholder="Search a word…" aria-label="Search the glossary">
+  <div class="scroll"><table class="t gloss" id="glT"></table></div>
+</section>
+
+  </main>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/tools.js"></script>
+<script src="assets/js/drills.js"></script>
+<script src="assets/js/diagrams.js"></script>
+<script src="assets/js/practice.js"></script>
+</body>
+</html>
